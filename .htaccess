@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Redireciona /william -> /~william preservando o restante do caminho
+  RedirectMatch 301 ^/william(?:/(.*))?$ /~william/$1
+
+  # --- regra de redirecionamento ---
+  RewriteCond %{REQUEST_URI} ^/william(/.*)?$
+  RewriteRule ^william(/.*)?$ /~william$1 [L,R=301]
+
+  RewriteBase /~william
+
+  # Se arquivo ou diretório não existir
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Passa o caminho amigável para index.php
+  RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
